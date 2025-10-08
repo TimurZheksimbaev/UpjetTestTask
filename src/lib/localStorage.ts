@@ -1,4 +1,5 @@
 import { User } from "@/types/user";
+import { generateTestUsers } from "./randomTestData";
 
 const STORAGE_KEY = "users";
 
@@ -27,10 +28,10 @@ export const localStorageUtils = {
     }
   },
 
-  // Добавить пользователя
+  // Добавить пользователя (в начало списка)
   addUser(user: User): User[] {
     const users = this.getUsers();
-    const newUsers = [...users, user];
+    const newUsers = [user, ...users];
     this.saveUsers(newUsers);
     return newUsers;
   },
@@ -51,6 +52,17 @@ export const localStorageUtils = {
     const newUsers = users.filter((user) => user.id !== id);
     this.saveUsers(newUsers);
     return newUsers;
+  },
+
+  // Инициализировать с тестовыми данными
+  initializeIfEmpty(): User[] {
+    const existingUsers = this.getUsers();
+    if (existingUsers.length === 0) {
+      const testUsers = generateTestUsers();
+      this.saveUsers(testUsers);
+      return testUsers;
+    }
+    return existingUsers;
   },
 
   // Очистить все данные

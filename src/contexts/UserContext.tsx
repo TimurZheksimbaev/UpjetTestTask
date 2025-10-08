@@ -21,7 +21,9 @@ export function UserProvider({ children }: { children: ReactNode }) {
 
   // Инициализация данных из localStorage при монтировании
   useEffect(() => {
-    const loadedUsers = localStorageUtils.getUsers();
+    
+    // Здесь инициализирую тестовые данные для проверки пагинации
+    const loadedUsers = localStorageUtils.initializeIfEmpty();
     setUsers(loadedUsers);
     setIsInitialized(true);
   }, []);

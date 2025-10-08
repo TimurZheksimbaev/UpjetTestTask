@@ -1,36 +1,126 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Управление пользователями
 
-## Getting Started
+CRUD-приложение для управления списком пользователей, созданное с использованием **Next.js 15**, **React 19**, **TypeScript** и **Tailwind CSS**.
 
-First, run the development server:
+## Возможности
+
+- **Добавление** новых пользователей
+- **Редактирование** существующих пользователей
+- **Удаление** пользователей с подтверждением
+- **Пагинация** (10 записей на страницу)
+- **Персистентность** данных через localStorage
+- **Валидация форм** в реальном времени
+- **Автоформатирование** российских номеров телефонов
+
+## Структура данных
+
+Каждый пользователь содержит:
+- **ID** — уникальный идентификатор
+- **Имя** — минимум 2 символа, обязательное поле
+- **Email** — валидный email адрес, обязательное поле
+- **Телефон** — российский номер в формате +7 (XXX) XXX-XX-XX
+- **Роль** — Admin, Manager или User
+
+## **Технологии**
+- Next.js 15
+- React 19
+- Typescript
+- TailwindCSS
+- React Hook Form
+- Zod
+- nanoid
+
+## Установка и запуск
+
+### Клонирование репозитория
+```bash
+git clone https://github.com/TimurZheksimbaev/UpjetTestTask.git
+cd UpjetTestTask
+```
+
+### Установка зависимостей
+
+```bash
+npm install
+```
+
+### Запуск в режиме разработки
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Откройте http://localhost:3000 в браузере.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+### Линтинг
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Структура проекта
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/                      # Next.js App Router
+│   ├── page.tsx             # Главная страница
+│   ├── layout.tsx           # Root layout с провайдерами
+│   └── globals.css          # Глобальные стили
+├── components/              # React компоненты
+│   ├── UserTable.tsx        # Таблица пользователей
+│   ├── UserForm.tsx         # Форма добавления/редактирования
+│   └── ui/                  # Переиспользуемые UI компоненты
+│       ├── Button.tsx       # Кнопки (текст + иконки)
+│       ├── Badge.tsx        # Бейджи для ролей
+│       ├── Input.tsx        # Инпуты с валидацией
+│       ├── Select.tsx       # Селекты
+│       ├── Modal.tsx        # Модальные окна
+│       ├── Table.tsx        # Компоненты таблицы
+│       ├── Pagination.tsx   # Пагинация
+│       ├── Spinner.tsx      # Загрузка
+│       └── index.ts         # Экспорты
+├── contexts/                # React Context
+│   └── UserContext.tsx      # Управление состоянием пользователей
+├── hooks/                   # Custom hooks
+│   └── usePagination.ts     # Логика пагинации
+├── lib/                     # Утилиты
+│   ├── localStorage.ts      # Работа с localStorage
+│   ├── validationSchema.ts  # Zod схемы валидации
+│   └── randomTestData.ts    # Генерация тестовых данных
+└── types/                   # TypeScript типы
+    └── user.ts              # Типы пользователей
+```
 
-## Deploy on Vercel
+## Основные возможности
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 1. Управление пользователями
+- **Добавление:** Новые пользователи добавляются в начало списка (UX best practice)
+- **Редактирование:** Inline редактирование через модальное окно
+- **Удаление:** С подтверждением для предотвращения случайного удаления
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 2. Валидация
+- **Имя:** Минимум 2 символа, максимум 100
+- **Email:** Валидация формата email
+- **Телефон:** Строгая валидация российских номеров
+- **Роль:** Выбор из предустановленных ролей
+
+### 3. Автоматическое форматирование
+- Телефон автоматически форматируется при вводе: `+7 (XXX) XXX-XX-XX`
+- Код страны `+7` подставляется автоматически
+
+### 4. Пагинация
+- 10 записей на страницу
+- Навигация: Первая, Предыдущая, Номера страниц, Следующая, Последняя
+- При добавлении нового пользователя автоматический переход на 1-ю страницу
+
+### 5. Персистентность
+- Все данные сохраняются в `localStorage`
+- Автоматическая инициализация тестовыми данными при первом запуске
+- Данные сохраняются между сеансами
