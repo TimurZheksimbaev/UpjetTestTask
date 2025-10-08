@@ -22,7 +22,7 @@ interface UserTableProps {
   loading?: boolean;
 }
 
-export default function UserTable({ users, onEdit, onDelete, loading }: UserTableProps) {
+export const UserTable = ({ users, onEdit, onDelete, loading }: UserTableProps) => {
   const getRoleBadgeVariant = (role: UserRole): 'admin' | 'manager' | 'user' => {
     return role.toLowerCase() as 'admin' | 'manager' | 'user';
   };
@@ -99,4 +99,4 @@ export default function UserTable({ users, onEdit, onDelete, loading }: UserTabl
       </TableBody>
     </Table>
   );
-}
+};

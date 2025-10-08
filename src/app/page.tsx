@@ -1,10 +1,13 @@
 'use client';
 
-import UserForm from '@/components/UserForm';
+import { lazy, Suspense } from 'react';
 import { PageHeader } from '@/components/PageHeader';
 import { UserTableContainer } from '@/components/UserTableContainer';
 import { useUserManagement } from '@/hooks/useUserOperations';
 import { usePagination } from '@/hooks/usePagination';
+import { Spinner } from '@/components/ui';
+
+const UserForm = lazy(() => import('@/components/UserForm'));
 
 export default function Home() {
   const {
@@ -47,12 +50,17 @@ export default function Home() {
           onPageChange={goToPage}
         />
 
-        <UserForm
-          isOpen={isFormOpen}
-          onClose={handleFormClose}
-          onSubmit={(data) => handleFormSubmit(data, () => goToPage(1))}
-          user={editingUser}
-        />
+        {/* Lazy loading с fallback спиннером */}
+        {isFormOpen && (
+          <Suspense fallback={<Spinner />}>
+            <UserForm
+              isOpen={isFormOpen}
+              onClose={handleFormClose}
+              onSubmit={(data) => handleFormSubmit(data, () => goToPage(1))}
+              user={editingUser}
+            />
+          </Suspense>
+        )}
       </div>
     </div>
   );

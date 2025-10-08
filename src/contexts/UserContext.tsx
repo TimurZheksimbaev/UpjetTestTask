@@ -10,7 +10,6 @@ interface UserContextType {
   addUser: (userData: CreateUserData) => void;
   updateUser: (user: User) => void;
   deleteUser: (id: string) => void;
-  getUserById: (id: string) => User | undefined;
 }
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
@@ -51,17 +50,11 @@ export function UserProvider({ children }: { children: ReactNode }) {
     setUsers(updatedUsers);
   };
 
-  // Получить пользователя по ID
-  const getUserById = (id: string): User | undefined => {
-    return users.find(user => user.id === id);
-  };
-
   const value: UserContextType = {
     users,
     addUser,
     updateUser,
     deleteUser,
-    getUserById,
   };
 
   if (!isInitialized) {

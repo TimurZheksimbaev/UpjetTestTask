@@ -1,5 +1,6 @@
+import { memo } from 'react';
 import { Button, Pagination } from '@/components/ui';
-import UserTable from '@/components/UserTable';
+import { UserTable } from '@/components/UserTable';
 import { User } from '@/types/user';
 
 interface UserTableContainerProps {
@@ -14,7 +15,8 @@ interface UserTableContainerProps {
   onPageChange: (page: number) => void;
 }
 
-export function UserTableContainer({
+
+export const UserTableContainer = memo(({
   users,
   currentPage,
   totalPages,
@@ -24,7 +26,7 @@ export function UserTableContainer({
   onEdit,
   onDelete,
   onPageChange,
-}: UserTableContainerProps) {
+}: UserTableContainerProps) => {
   return (
     <div className="bg-white rounded-lg shadow">
       <div className="px-6 py-4 border-b border-gray-200">
@@ -45,4 +47,4 @@ export function UserTableContainer({
       />
     </div>
   );
-}
+});
