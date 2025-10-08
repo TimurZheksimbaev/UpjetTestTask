@@ -5,7 +5,7 @@ interface TableProps {
   className?: string;
 }
 
-export function Table({ children, className = '' }: TableProps) {
+export const Table = ({ children, className = '' }: TableProps) => {
   return (
     <div className="overflow-x-auto">
       <table className={`min-w-full bg-white border border-gray-200 rounded-lg shadow-sm ${className}`}>
@@ -20,7 +20,7 @@ interface TableHeaderProps {
   className?: string;
 }
 
-export function TableHeader({ children, className = '' }: TableHeaderProps) {
+export const TableHeader = ({ children, className = '' }: TableHeaderProps) => {
   return (
     <thead className={`bg-gray-50 ${className}`}>
       {children}
@@ -33,7 +33,7 @@ interface TableBodyProps {
   className?: string;
 }
 
-export function TableBody({ children, className = '' }: TableBodyProps) {
+export const TableBody = ({ children, className = '' }: TableBodyProps) => {
   return (
     <tbody className={`bg-white divide-y divide-gray-200 ${className}`}>
       {children}
@@ -47,7 +47,7 @@ interface TableRowProps {
   hover?: boolean;
 }
 
-export function TableRow({ children, className = '', hover = true }: TableRowProps) {
+export const TableRow = ({ children, className = '', hover = true }: TableRowProps) => {
   const hoverClass = hover ? 'hover:bg-gray-50' : '';
   return (
     <tr className={`${hoverClass} ${className}`}>
@@ -61,7 +61,7 @@ interface TableHeadProps {
   className?: string;
 }
 
-export function TableHead({ children, className = '' }: TableHeadProps) {
+export const TableHead = ({ children, className = '' }: TableHeadProps) => {
   return (
     <th className={`px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider ${className}`}>
       {children}
@@ -72,11 +72,12 @@ export function TableHead({ children, className = '' }: TableHeadProps) {
 interface TableCellProps {
   children: React.ReactNode;
   className?: string;
+  title?: string;
 }
 
-export function TableCell({ children, className = '' }: TableCellProps) {
+export const TableCell = ({ children, className = '', title }: TableCellProps) => {
   return (
-    <td className={`px-6 py-4 whitespace-nowrap text-sm text-gray-900 ${className}`}>
+    <td className={`px-6 py-4 text-sm text-gray-900 ${className}`} title={title}>
       {children}
     </td>
   );

@@ -1,16 +1,17 @@
 'use client';
 
 import React from 'react';
+import { Pencil, Trash2 } from 'lucide-react';
 import { User, UserRole } from '@/types/user';
-import { 
-  Table, 
-  TableHeader, 
-  TableBody, 
-  TableRow, 
-  TableHead, 
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
   TableCell,
   Badge,
-  TextButton,
+  Button,
   Spinner
 } from '@/components/ui';
 
@@ -59,22 +60,38 @@ export default function UserTable({ users, onEdit, onDelete, loading }: UserTabl
         {users.map((user) => (
           <TableRow key={user.id}>
             <TableCell>{user.id}</TableCell>
-            <TableCell className="font-medium">{user.name}</TableCell>
-            <TableCell>{user.email}</TableCell>
-            <TableCell>{user.phone}</TableCell>
+            <TableCell className="font-medium max-w-[200px] truncate" title={user.name}>
+              {user.name}
+            </TableCell>
+            <TableCell className="max-w-[250px] truncate" title={user.email}>
+              {user.email}
+            </TableCell>
+            <TableCell className="whitespace-nowrap">{user.phone}</TableCell>
             <TableCell>
               <Badge variant={getRoleBadgeVariant(user.role)}>
                 {user.role}
               </Badge>
             </TableCell>
             <TableCell>
-              <div className="flex space-x-2">
-                <TextButton onClick={() => onEdit(user)} variant="primary">
-                  Редактировать
-                </TextButton>
-                <TextButton onClick={() => onDelete(user.id)} variant="danger">
-                  Удалить
-                </TextButton>
+              <div className="flex items-center gap-1">
+                <Button
+                  onClick={() => onEdit(user)}
+                  variant="primary"
+                  iconOnly
+                  title="Редактировать"
+                  aria-label="Редактировать пользователя"
+                >
+                  <Pencil size={18} />
+                </Button>
+                <Button
+                  onClick={() => onDelete(user.id)}
+                  variant="danger"
+                  iconOnly
+                  title="Удалить"
+                  aria-label="Удалить пользователя"
+                >
+                  <Trash2 size={18} />
+                </Button>
               </div>
             </TableCell>
           </TableRow>
