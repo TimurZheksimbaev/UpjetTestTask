@@ -39,7 +39,7 @@ export function usePagination<T>({ data, itemsPerPage = 10 }: UsePaginationProps
     if (currentPage > totalPages && totalPages > 0) {
       setCurrentPage(1);
     }
-  }, [data.length]);
+  }, [data.length, currentPage, totalPages]);
 
   return {
     currentPage,

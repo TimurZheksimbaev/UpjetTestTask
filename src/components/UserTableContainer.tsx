@@ -48,3 +48,5 @@ export const UserTableContainer = memo(({
     </div>
   );
 });
+
+UserTableContainer.displayName = 'UserTableContainer';

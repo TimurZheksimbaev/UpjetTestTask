@@ -1,6 +1,5 @@
 import { z } from "zod";
 import {
-  parsePhoneNumber,
   isValidPhoneNumber,
   AsYouType,
 } from "libphonenumber-js";

@@ -13,3 +13,5 @@ export const PageHeader = memo(({ title, description }: PageHeaderProps) => {
     </div>
   );
 });
+
+PageHeader.displayName = 'PageHeader';
